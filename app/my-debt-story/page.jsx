@@ -76,8 +76,8 @@ export default function MyDebtStory() {
 
       <h2>Try My Calculators</h2>
       <ul>
-        <li><a href="https://www.debtreducingcalculator.com">Debt Reducing Calculator</a> – for a single debt like a personal loan, auto loan, or student loan</li>
-        <li><a href="https://www.creditcarddebtpayoffcalculator.com">Credit Card Debt Payoff Calculator</a> – for multiple cards with different balances and rates</li>
+        <li><a href="/tools/single-debt-payoff">Debt Payoff Calculator</a> – for a single debt like a personal loan, auto loan, or student loan</li>
+        <li><a href="/tools/debt-payoff">Credit Card Debt Payoff Calculator</a> – for multiple cards with different balances and rates</li>
       </ul>
 
       <h2>What I Believe</h2>

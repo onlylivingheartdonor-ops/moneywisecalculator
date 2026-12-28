@@ -75,7 +75,7 @@ export default function HomePage() {
         .mw-footer-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
         .mw-footer-logo { font-family: 'DM Serif Display', serif; font-size: 1rem; }
         .mw-footer-logo em { font-style: italic; color: #b45309; }
-        .mw-footer-links { display: flex; gap: 1.5rem; font-size: 11px; color: #888; }
+        .mw-footer-links { flex-wrap: wrap; display: flex; gap: 1.5rem; font-size: 11px; color: #888; }
         .mw-footer-links a { color: #888; }
         .mw-footer-links a:hover { color: #1a1a1a; }
         .mw-footer-disclaimer { font-size: 11px; color: #aaa; margin-top: .5rem; line-height: 1.5; max-width: 600px; }
@@ -193,7 +193,7 @@ export default function HomePage() {
             <div className="mw-why-item">
               <p className="mw-why-num">02</p>
               <p className="mw-why-title">Built for real decisions</p>
-              <p className="mw-why-body">Each calculator accounts for the costs and variables that matter — taxes, fees, inflation, and the numbers most tools quietly ignore.</p>
+              <p className="mw-why-body">Each calculator tells you what it includes and what it leaves out, so you can judge the answer for your own situation.</p>
             </div>
             <div className="mw-why-item">
               <p className="mw-why-num">03</p>
@@ -224,28 +224,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* NETWORK FOOTER - NEW SECTION */}
-      <footer style={{ 
-        maxWidth: "1000px", 
-        margin: "0 auto", 
-        padding: "2rem 1.5rem 0.5rem",
-        fontSize: "0.75rem", 
-        color: "#888",
-        textAlign: "center",
-        borderTop: "1px solid #e0dbd3"
-      }}>
-        <p>
-          Part of the <strong>MoneyWise Calculator Network</strong> | 
-          <Link href="/about" style={{ marginLeft: "0.5rem", color: "#888" }}>About</Link> | 
-          <Link href="/my-debt-story" style={{ marginLeft: "0.5rem", color: "#888" }}>My Story</Link> | 
-          <Link href="/privacy" style={{ marginLeft: "0.5rem", color: "#888" }}>Privacy</Link> | 
-          <Link href="/terms" style={{ marginLeft: "0.5rem", color: "#888" }}>Terms</Link> | 
-          <Link href="/contact" style={{ marginLeft: "0.5rem", color: "#888" }}>Contact</Link>
-        </p>
-        <p style={{ marginTop: "0.75rem", marginBottom: 0 }}>© {new Date().getFullYear()} David Graham. All calculations are estimates. Not financial advice.</p>
-      </footer>
-
-      {/* ORIGINAL FOOTER */}
+      {/* FOOTER */}
       <footer className="mw-footer">
         <div className="mw-footer-inner">
           <div>
@@ -253,6 +232,9 @@ export default function HomePage() {
             <p className="mw-footer-disclaimer">Free personal finance calculators for informational purposes only. Not financial advice. Always consult a qualified professional for major financial decisions.</p>
           </div>
           <div className="mw-footer-links">
+            <Link href="/about">About</Link>
+            <Link href="/my-debt-story">My Story</Link>
+            <Link href="/contact">Contact</Link>
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms of Service</Link>
           </div>

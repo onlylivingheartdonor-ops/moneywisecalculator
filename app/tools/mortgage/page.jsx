@@ -1,259 +1,254 @@
-"use client"
-import { Shell } from "../../lib/shell"
-import { useState } from "react"
-import Link from "next/link"
+import MortgageCalculator from "./MortgageCalculator"
+import Frame from "../../lib/frame"
 
-const toolCss = `
-  .tool-back { font-size: 12px; color: #888; margin-bottom: 1.5rem; display: inline-block; text-decoration: none; }
-  .tool-back:hover { color: #1a1a1a; }
-  .tool-header { border-bottom: 2px solid #1a1a1a; padding-bottom: 1.5rem; margin-bottom: 2rem; }
-  .tool-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #888; margin-bottom: .5rem; }
-  .tool-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
-  .tool-title em { font-style: italic; color: #b45309; }
-  .tool-card { background: #fff; border: 1px solid #e0dbd3; border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; }
-  .tool-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.5rem; }
-  .tool-tab { padding: .65rem 1rem; border: 1px solid #e0dbd3; border-radius: 2px; font-family: 'DM Mono', monospace; font-size: 12px; color: #555; cursor: pointer; background: none; text-align: center; transition: all .15s; }
-  .tool-tab.on { border-color: #b45309; background: #fefce8; color: #b45309; }
-  .tool-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
-  .tool-field-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; display: block; margin-bottom: .4rem; }
-  .tool-field-hint { font-size: 12px; color: #888; margin-top: .3rem; }
-  .tool-input-wrap { position: relative; }
-  .tool-prefix { position: absolute; left: 0; top: .4rem; font-size: 1rem; color: #aaa; }
-  .tool-suffix { position: absolute; right: 0; top: .4rem; font-size: 1rem; color: #aaa; }
-  .tool-input { width: 100%; border: none; border-bottom: 1.5px solid #e0dbd3; background: transparent; font-family: 'DM Mono', monospace; font-size: 1.1rem; color: #1a1a1a; padding: .4rem 1.2rem; outline: none; transition: border-color .2s; }
-  .tool-input.no-prefix { padding-left: 0; }
-  .tool-input:focus { border-color: #b45309; }
-  .tool-range-header { display: flex; justify-content: space-between; margin-bottom: .4rem; }
-  .tool-range-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; }
-  .tool-range-val { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #b45309; }
-  .tool-range { width: 100%; accent-color: #b45309; height: 4px; cursor: pointer; margin-bottom: 1.25rem; }
-  .tool-result-hero { background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; text-align: center; }
-  .tool-result-eyebrow { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #92400e; margin-bottom: .3rem; }
-  .tool-result-val { font-family: 'DM Serif Display', serif; font-size: 3rem; color: #92400e; line-height: 1; }
-  .tool-result-sub { font-size: 12px; color: #78350f; margin-top: .5rem; opacity: .8; }
-  .tool-result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #e0dbd3; border: 1px solid #e0dbd3; border-radius: 2px; overflow: hidden; margin-bottom: 1.25rem; }
-  .tool-result-cell { background: #fff; padding: 1rem; }
-  .tool-result-cell-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin-bottom: .3rem; }
-  .tool-result-cell-val { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: #1a1a1a; }
-  .tool-result-cell-val.amber { color: #b45309; }
-  .tool-result-cell-val.red { color: #b91c1c; }
-  .tool-result-cell-val.green { color: #166534; }
-  .tool-article-link { display: block; background: #faf8f4; border: 1px solid #e0dbd3; border-radius: 3px; padding: .9rem 1.25rem; font-size: 13px; color: #555; text-decoration: none; margin-top: 1rem; transition: border-color .15s; }
-  .tool-article-link:hover { border-color: #b45309; color: #1a1a1a; }
-  @media (max-width: 600px) { .tool-field-row, .tool-result-grid { grid-template-columns: 1fr; } }
+const staticCss = `
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #faf8f4; font-family: 'DM Mono', monospace; color: #1a1a1a; }
+  .mtg-wrap { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .mtg-header { border-bottom: 2px solid #1a1a1a; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .mtg-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #888; margin-bottom: .5rem; }
+  .mtg-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+  .mtg-title em { font-style: italic; color: #b45309; }
+  .mtg-card { background: #fff; border: 1px solid #e0dbd3; border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .mtg-section-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 1rem; color: #1a1a1a; }
+  .mtg-nav { font-size: 12px; margin-bottom: 1.5rem; }
+  .mtg-nav a { color: #b45309; text-decoration: none; }
+  .mtg-nav a:hover { text-decoration: underline; }
+  .mtg-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+  .mtg-tab { flex: 1; padding: .65rem 1rem; border: 1px solid #e0dbd3; border-radius: 2px; font-family: 'DM Mono', monospace; font-size: 12px; color: #555; cursor: pointer; background: none; transition: all .15s; text-align: center; }
+  .mtg-tab.on { border-color: #b45309; background: #fefce8; color: #b45309; }
+  .mtg-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+  .mtg-field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+  .mtg-field-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; display: block; margin-bottom: .4rem; }
+  .mtg-field-hint { font-size: 12px; color: #888; margin-top: .3rem; line-height: 1.5; }
+  .mtg-input-wrap { position: relative; }
+  .mtg-prefix { position: absolute; left: 0; top: .4rem; font-size: 1rem; color: #aaa; }
+  .mtg-suffix { position: absolute; right: 0; top: .4rem; font-size: 1rem; color: #aaa; }
+  .mtg-input { width: 100%; border: none; border-bottom: 1.5px solid #e0dbd3; background: transparent; font-family: 'DM Mono', monospace; font-size: 1.1rem; color: #1a1a1a; padding: .4rem 1.2rem .4rem 1.2rem; outline: none; transition: border-color .2s; }
+  .mtg-input.no-prefix { padding-left: 0; }
+  .mtg-input:focus { border-color: #b45309; }
+  .mtg-range-row { margin-bottom: 1.25rem; }
+  .mtg-range-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .4rem; }
+  .mtg-range-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; }
+  .mtg-range-val { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #b45309; }
+  .mtg-range { width: 100%; accent-color: #b45309; height: 4px; cursor: pointer; }
+  .mtg-result-hero { background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; text-align: center; }
+  .mtg-result-eyebrow { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #92400e; margin-bottom: .3rem; }
+  .mtg-result-val { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: #92400e; line-height: 1; }
+  .mtg-result-sub { font-size: 12px; color: #78350f; margin-top: .5rem; line-height: 1.6; opacity: .8; }
+  .mtg-result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #e0dbd3; border: 1px solid #e0dbd3; border-radius: 2px; overflow: hidden; margin-bottom: 1.5rem; }
+  .mtg-result-cell { background: #fff; padding: 1rem 1.1rem; }
+  .mtg-result-cell-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin-bottom: .3rem; }
+  .mtg-result-cell-val { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #1a1a1a; }
+  .mtg-result-cell-val.amber { color: #b45309; }
+  .mtg-result-cell-val.red { color: #b91c1c; }
+  .mtg-result-cell-val.green { color: #166534; }
+  .mtg-dti-section { margin-bottom: 1.5rem; }
+  .mtg-dti-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin-bottom: .5rem; display: flex; justify-content: space-between; }
+  .mtg-dti-track { height: 8px; background: #e0dbd3; border-radius: 4px; overflow: hidden; margin-bottom: .4rem; position: relative; }
+  .mtg-dti-fill { height: 100%; border-radius: 4px; transition: width .5s, background .5s; }
+  .mtg-dti-markers { display: flex; justify-content: space-between; font-size: 10px; color: #aaa; }
+  .mtg-payment-breakdown { border: 1.5px dashed #fde68a; border-radius: 4px; padding: 1.25rem; margin-bottom: 1rem; }
+  .mtg-payment-title { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #b45309; margin-bottom: .75rem; }
+  .mtg-payment-rows { display: flex; flex-direction: column; gap: .4rem; }
+  .mtg-payment-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: .4rem 0; border-bottom: 1px solid #fef9c3; }
+  .mtg-payment-row:last-child { border-bottom: none; font-weight: 500; }
+  .mtg-payment-row-label { color: #555; }
+  .mtg-payment-row-val { color: #1a1a1a; font-family: 'DM Serif Display', serif; font-size: 1rem; }
+  .mtg-payment-row-val.total { color: #b45309; font-size: 1.2rem; }
+  .mtg-amort-toggle { font-size: 12px; color: #b45309; cursor: pointer; text-decoration: underline; margin-bottom: .75rem; display: inline-block; }
+  .mtg-amort { display: none; overflow-x: auto; }
+  .mtg-amort.show { display: block; }
+  .mtg-amort-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 420px; }
+  .mtg-amort-table th { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #888; text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #e0dbd3; }
+  .mtg-amort-table td { padding: .4rem .5rem; border-bottom: 1px solid #f5f3ef; color: #444; }
+  .mtg-amort-table tr:last-child td { color: #b45309; font-weight: 500; }
+  .mtg-warn { font-size: 12px; color: #b91c1c; padding: .9rem 1rem; background: #fff8f8; border: 1px solid #fcd4d4; border-radius: 3px; margin-bottom: 1rem; line-height: 1.6; }
+  .mtg-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .mtg-info-item { padding: .75rem; border-left: 2px solid #fde68a; }
+  .mtg-info-title { font-size: 12px; font-weight: 500; color: #1a1a1a; margin-bottom: .25rem; }
+  .mtg-info-body { font-size: 12px; color: #888; line-height: 1.5; }
+  .mtg-prose p { font-size: 13px; color: #444; line-height: 1.7; margin-bottom: .75rem; }
+  .mtg-prose p:last-child { margin-bottom: 0; }
+  .mtg-prose ul { font-size: 13px; color: #444; line-height: 1.8; padding-left: 1.2rem; margin-bottom: .75rem; }
+  .mtg-prose ul li { margin-bottom: .3rem; }
+  .mtg-faq-item { border-bottom: 1px solid #e0dbd3; padding: 1rem 0; }
+  .mtg-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .mtg-faq-q { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: .4rem; }
+  .mtg-faq-a { font-size: 13px; color: #555; line-height: 1.7; }
+  .mtg-tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .mtg-tip-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: #fde68a; line-height: 1; margin-bottom: .4rem; }
+  .mtg-tip-title { font-size: 12px; font-weight: 500; color: #1a1a1a; margin-bottom: .25rem; }
+  .mtg-tip-body { font-size: 12px; color: #888; line-height: 1.5; }
+  .mtg-realworld { background: #fefce8; border: 1px solid #fde68a; border-radius: 4px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .mtg-realworld-title { font-size: 13px; font-weight: 600; color: #92400e; margin-bottom: .5rem; }
+  .mtg-realworld-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .75rem; }
+  .mtg-realworld-cell { background: #fff; border-radius: 3px; padding: .9rem 1rem; }
+  .mtg-realworld-cell-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin-bottom: .2rem; }
+  .mtg-realworld-cell-val { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: #b45309; }
+  .mtg-realworld-cell-sub { font-size: 11px; color: #888; margin-top: .2rem; }
+  .mtg-related-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mtg-related-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #888; margin-bottom: .75rem; }
+  .mtg-related-link { font-size: 12px; padding: .35rem .75rem; border: 1px solid #e0dbd3; border-radius: 2px; color: #555; text-decoration: none; transition: all .15s; display: inline-block; }
+  .mtg-related-link:hover { border-color: #1a1a1a; color: #1a1a1a; }
+  .mtg-disclaimer { font-size: 11px; color: #888; line-height: 1.6; border-top: 1px solid #e0dbd3; padding-top: 1rem; margin-top: 1rem; }
+  .mtg-footer-links { display: flex; gap: 1rem; font-size: 11px; margin-top: .75rem; }
+  .mtg-footer-links a { color: #888; text-decoration: underline; }
+  @media (max-width: 600px) {
+    .mtg-field-row, .mtg-field-row-3 { grid-template-columns: 1fr; }
+    .mtg-result-grid { grid-template-columns: 1fr; }
+    .mtg-info-grid, .mtg-tip-grid, .mtg-realworld-row { grid-template-columns: 1fr; }
+    .mtg-tabs { flex-direction: column; }
+  }
 `
 
-function fmt(n) { return "$" + Math.round(n).toLocaleString("en-US") }
-function fmtDec(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
-function monthlyPayment(p, r, y) {
-  if (r === 0) return p / (y * 12)
-  const mr = r / 100 / 12, n = y * 12
-  return p * (mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1)
-}
-function maxAffordable(gm, r, y, dp, tax, ins, hoa, debts) {
-  const mr = r / 100 / 12, n = y * 12
-  // Housing up to 28% of income, and housing plus other debts up to 36%
-  const maxPITI = Math.min(gm * 0.28, gm * 0.36 - debts)
-  const maxPI = maxPITI - tax - ins - hoa
-  if (maxPI <= 0) return 0
-  if (r === 0) return maxPI * n / (1 - dp / 100)
-  const lf = (mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1)
-  return (maxPI / lf) / (1 - dp / 100)
-}
+const FAQ = [
+  {
+    q: "How much house can I afford on my salary?",
+    a: "The standard rule of thumb is that your total housing costs — principal, interest, property tax, insurance, and HOA fees — should not exceed 28% of your gross monthly income. This is called the front-end debt-to-income ratio. On an $85,000 annual salary ($7,083/month), this means a maximum housing payment of about $1,983/month. At current rates (around 7%), that supports a home price in the $250,000-$280,000 range depending on your down payment and local property taxes. Use the affordability tab above to calculate your specific number."
+  },
+  {
+    q: "What is PITI and why does it matter?",
+    a: "PITI stands for Principal, Interest, Taxes, and Insurance — the four components of a complete mortgage payment. Many online calculators show only principal and interest, which understates your real monthly cost by hundreds of dollars. On a $300,000 home, property tax and insurance alone can add $400-$600 per month to your payment. Always calculate PITI, not just P&I, when evaluating affordability."
+  },
+  {
+    q: "What is DTI and what do lenders look for?",
+    a: "DTI stands for debt-to-income ratio. Front-end DTI is your housing costs divided by your gross monthly income — most lenders want this below 28%. Back-end DTI adds all your monthly debt payments (car loans, credit cards, student loans) to housing costs — lenders typically cap this at 43%, though some programs allow up to 50% with compensating factors like excellent credit or large cash reserves. A lower DTI gives you more loan options and better rates."
+  },
+  {
+    q: "How much do I need for a down payment?",
+    a: "The minimum down payment depends on the loan type. Conventional loans require as little as 3%, FHA loans require 3.5%, and VA loans (for eligible veterans) require 0%. However, putting less than 20% down on a conventional loan typically requires private mortgage insurance (PMI), which adds 0.5-1.5% of the loan amount annually to your payment. A 20% down payment eliminates PMI and lowers your monthly payment significantly. It also gives you immediate equity and reduces your loan amount."
+  },
+  {
+    q: "Should I choose a 15-year or 30-year mortgage?",
+    a: "A 30-year mortgage has a lower monthly payment, giving you more cash flow flexibility. A 15-year mortgage typically has a rate 0.5-0.75% lower and dramatically reduces total interest paid — but the monthly payment is significantly higher. If you can comfortably afford the 15-year payment while maintaining an emergency fund and retirement contributions, the long-term savings are substantial. If the higher payment would strain your budget, a 30-year mortgage with occasional extra principal payments offers a middle path."
+  },
+  {
+    q: "What credit score do I need to get a mortgage?",
+    a: "The minimum credit score varies by loan type. FHA loans are available with scores as low as 580 (with 3.5% down) or even 500 (with 10% down). Conventional loans typically require a minimum of 620. However, your score dramatically affects your interest rate — the difference between a 680 and a 760 score can mean 0.5-1% higher rate, which on a $300,000 mortgage translates to $100+ more per month and over $36,000 more in total interest over 30 years. Improving your score before applying is one of the most valuable things you can do."
+  }
+]
 
-export default function MortgagePage() {
-  const [mode, setMode] = useState("afford")
-  const [income, setIncome] = useState("85000")
-  const [debts, setDebts] = useState("500")
-  const [downPct, setDownPct] = useState(20)
-  const [tax, setTax] = useState("300")
-  const [ins, setIns] = useState("100")
-  const [hoa, setHoa] = useState("0")
-  const [homePrice, setHomePrice] = useState("350000")
-  const [downPayment, setDownPayment] = useState("70000")
-  const [tax2, setTax2] = useState("300")
-  const [ins2, setIns2] = useState("100")
-  const [pmi, setPmi] = useState("0")
-  const [rate, setRate] = useState("7.0")
-  const [years, setYears] = useState(30)
-
-  const r = parseFloat(rate) || 0
-  const gm = (parseFloat(income) || 0) / 12
-  const taxMo = parseFloat(tax) || 0
-  const insMo = parseFloat(ins) || 0
-  const hoaMo = parseFloat(hoa) || 0
-  const maxPrice = maxAffordable(gm, r, years, downPct, taxMo, insMo, hoaMo, parseFloat(debts) || 0)
-  const downAmt = maxPrice * downPct / 100
-  const maxPI = maxPrice > 0 ? monthlyPayment(maxPrice - downAmt, r, years) : 0
-  const maxPITI = maxPI + taxMo + insMo + hoaMo
-  const frontDTI = gm > 0 ? (maxPITI / gm) * 100 : 0
-
-  const hp = parseFloat(homePrice) || 0
-  const dp = parseFloat(downPayment) || 0
-  const loan = Math.max(hp - dp, 0)
-  const dp2Pct = hp > 0 ? (dp / hp) * 100 : 0
-  const pi = loan > 0 ? monthlyPayment(loan, r, years) : 0
-  const total = pi + (parseFloat(tax2)||0) + (parseFloat(ins2)||0) + (parseFloat(pmi)||0)
-  const totalInterest = loan > 0 ? (pi * years * 12) - loan : 0
-
+export default function Page() {
   return (
-    <Shell>
-      <style>{toolCss}</style>
-      <a href="/" className="tool-back">← MoneyWise home</a>
-      <div className="tool-header">
-        <p className="tool-eyebrow">Home Buying</p>
-        <h1 className="tool-title">Mortgage<br /><em>Affordability Calculator</em></h1>
-      </div>
+    <>
+      <style dangerouslySetInnerHTML={{ __html: staticCss }} />
+      <Frame><main className="mtg-wrap">
 
-      <div className="tool-card">
-        <div className="tool-tabs">
-          <button className={`tool-tab${mode==="afford"?" on":""}`} onClick={()=>setMode("afford")}>How much can I afford?</button>
-          <button className={`tool-tab${mode==="payment"?" on":""}`} onClick={()=>setMode("payment")}>What's my monthly payment?</button>
+        <div className="mtg-header">
+          <p className="mtg-eyebrow">Home Buying</p>
+          <h1 className="mtg-title">Mortgage<br /><em>Affordability Calculator</em></h1>
         </div>
 
-        <div className="tool-field-row">
-          <div>
-            <label className="tool-field-label">Interest rate</label>
-            <div className="tool-input-wrap">
-              <input className="tool-input no-prefix" type="number" min="0" step="0.05" placeholder="7.0" value={rate} onChange={e=>setRate(e.target.value)} />
-              <span className="tool-suffix">%</span>
-            </div>
+        <p style={{ fontSize: "13px", color: "#555", lineHeight: "1.7", marginBottom: "1.5rem" }}>
+          Free tool to calculate how much house you can afford and what your monthly mortgage payment will be. Includes full PITI breakdown (principal, interest, taxes, insurance), DTI analysis, PMI guidance, and an amortization schedule.
+        </p>
+
+        <MortgageCalculator />
+
+        {/* HOW IT WORKS */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">How this calculator works</p>
+          <div className="mtg-prose">
+            <p>The affordability tab holds housing costs to 28% of your gross monthly income, and housing plus your other monthly debts to 36%. Whichever limit is lower sets the payment. From that payment it subtracts property tax, insurance and HOA fees, then works out the loan and home price the rest can support at your rate and down payment.</p>
+            <p>The monthly payment tab works in the other direction: given a specific home price and down payment, it calculates your exact principal and interest using the standard amortization formula, then adds the other monthly costs to show your true total payment. The amortization schedule shows exactly how each payment splits between principal and interest over the life of the loan.</p>
+            <p>Both tabs use the same interest rate and loan term so you can switch between them freely to explore different scenarios.</p>
           </div>
-          <div>
-            <div className="tool-range-header">
-              <span className="tool-range-label">Loan term</span>
-              <span className="tool-range-val">{years} yrs</span>
+          <div className="mtg-info-grid">
+            <div className="mtg-info-item">
+              <p className="mtg-info-title">Front-end vs back-end DTI</p>
+              <p className="mtg-info-body">Front-end DTI is housing costs divided by gross income — lenders want this below 28%. Back-end DTI adds all monthly debts — lenders typically cap this at 43%, though some programs allow up to 50% with compensating factors.</p>
             </div>
-            <input type="range" min="10" max="30" step="5" className="tool-range" value={years} onChange={e=>setYears(Number(e.target.value))} />
+            <div className="mtg-info-item">
+              <p className="mtg-info-title">PITI explained</p>
+              <p className="mtg-info-body">PITI stands for Principal, Interest, Taxes, and Insurance — the four components of a true mortgage payment. Many calculators show only P&I, which understates the real monthly cost by hundreds of dollars.</p>
+            </div>
+            <div className="mtg-info-item">
+              <p className="mtg-info-title">PMI</p>
+              <p className="mtg-info-body">Private Mortgage Insurance is required by most lenders when the down payment is below 20%. It typically costs 0.5-1.5% of the loan annually and is cancelled automatically once you reach 20% equity.</p>
+            </div>
+            <div className="mtg-info-item">
+              <p className="mtg-info-title">The 28% rule as a starting point</p>
+              <p className="mtg-info-body">The 28% guideline is a conservative ceiling, not a target. Many financial advisors suggest keeping housing costs at 25% or below to maintain financial flexibility for savings, emergencies, and other goals.</p>
+            </div>
           </div>
         </div>
 
-        {mode === "afford" ? (
-          <>
-            <div className="tool-field-row">
-              <div>
-                <label className="tool-field-label">Annual gross income</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="85000" value={income} onChange={e=>setIncome(e.target.value)} />
-                </div>
-                <p className="tool-field-hint">Combined household income before taxes</p>
-              </div>
-              <div>
-                <label className="tool-field-label">Monthly debt payments</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="500" value={debts} onChange={e=>setDebts(e.target.value)} />
-                </div>
-                <p className="tool-field-hint">Car, student loans, credit cards</p>
-              </div>
-            </div>
-            <div className="tool-range-header">
-              <span className="tool-range-label">Down payment</span>
-              <span className="tool-range-val">{downPct}%{maxPrice > 0 ? ` — ${fmt(maxPrice * downPct / 100)}` : ""}</span>
-            </div>
-            <input type="range" min="3" max="40" step="1" className="tool-range" value={downPct} onChange={e=>setDownPct(Number(e.target.value))} />
-            <div className="tool-field-row">
-              <div>
-                <label className="tool-field-label">Property tax /mo</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="300" value={tax} onChange={e=>setTax(e.target.value)} />
-                </div>
-              </div>
-              <div>
-                <label className="tool-field-label">Home insurance /mo</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="100" value={ins} onChange={e=>setIns(e.target.value)} />
-                </div>
-              </div>
-            </div>
-            {maxPrice <= 0 && gm > 0 && (
-              <p role="alert" style={{ color: "#b91c1c", fontSize: "13px", lineHeight: 1.6 }}>With these debts and costs, this income does not leave room for a mortgage payment under the 28% and 36% guidelines.</p>
-            )}
-            {maxPrice > 0 && (
-              <>
-                <div className="tool-result-hero">
-                  <p className="tool-result-eyebrow">Maximum affordable home price</p>
-                  <p className="tool-result-val">{fmt(maxPrice)}</p>
-                  <p className="tool-result-sub">{downPct}% down ({fmt(downAmt)}) · Loan: {fmt(maxPrice - downAmt)}</p>
-                </div>
-                <div className="tool-result-grid">
-                  <div className="tool-result-cell">
-                    <p className="tool-result-cell-label">Monthly P&I</p>
-                    <p className="tool-result-cell-val amber">{fmtDec(maxPI)}</p>
-                  </div>
-                  <div className="tool-result-cell">
-                    <p className="tool-result-cell-label">Total PITI</p>
-                    <p className="tool-result-cell-val amber">{fmtDec(maxPITI)}</p>
-                  </div>
-                  <div className="tool-result-cell">
-                    <p className="tool-result-cell-label">Front-end DTI</p>
-                    <p className={`tool-result-cell-val ${frontDTI <= 28 ? "green" : frontDTI <= 36 ? "amber" : "red"}`}>{frontDTI.toFixed(1)}%</p>
-                  </div>
-                </div>
-              </>
-            )}
-          </>
-        ) : (
-          <>
-            <div className="tool-field-row">
-              <div>
-                <label className="tool-field-label">Home price</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="350000" value={homePrice} onChange={e=>setHomePrice(e.target.value)} />
-                </div>
-              </div>
-              <div>
-                <label className="tool-field-label">Down payment</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="70000" value={downPayment} onChange={e=>setDownPayment(e.target.value)} />
-                </div>
-                <p className="tool-field-hint">{dp2Pct > 0 ? dp2Pct.toFixed(1) + "% of home price" : ""}</p>
-              </div>
-            </div>
-            <div className="tool-field-row">
-              <div>
-                <label className="tool-field-label">Property tax /mo</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="300" value={tax2} onChange={e=>setTax2(e.target.value)} />
-                </div>
-              </div>
-              <div>
-                <label className="tool-field-label">PMI /mo</label>
-                <div className="tool-input-wrap"><span className="tool-prefix">$</span>
-                  <input className="tool-input" type="number" min="0" placeholder="0" value={pmi} onChange={e=>setPmi(e.target.value)} />
-                </div>
-                <p className="tool-field-hint">Required if down &lt; 20%</p>
-              </div>
-            </div>
-            {loan > 0 && (
-              <>
-                <div className="tool-result-hero">
-                  <p className="tool-result-eyebrow">Total monthly payment</p>
-                  <p className="tool-result-val">{fmtDec(total)}</p>
-                  <p className="tool-result-sub">Loan: {fmt(loan)} · {years}-year term · {rate}% rate</p>
-                </div>
-                <div className="tool-result-grid">
-                  <div className="tool-result-cell">
-                    <p className="tool-result-cell-label">Principal & Interest</p>
-                    <p className="tool-result-cell-val amber">{fmtDec(pi)}</p>
-                  </div>
-                  <div className="tool-result-cell">
-                    <p className="tool-result-cell-label">Total interest paid</p>
-                    <p className="tool-result-cell-val red">{fmt(totalInterest)}</p>
-                  </div>
-                  <div className="tool-result-cell">
-                    <p className="tool-result-cell-label">Total cost of loan</p>
-                    <p className="tool-result-cell-val">{fmt(loan + totalInterest)}</p>
-                  </div>
-                </div>
-              </>
-            )}
-          </>
-        )}
+        {/* WHY IT MATTERS */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">Why understanding affordability before you shop matters</p>
+          <div className="mtg-prose">
+            <p>Most homebuyers start their search by browsing listings, then work backward to figure out what they can afford. This sequence creates a problem: once you have fallen in love with a home, the financial analysis feels like an obstacle rather than a guide. Starting with a clear affordability number reverses that dynamic and puts you in a much stronger position.</p>
+            <p>Lenders will often approve borrowers for more than they can comfortably afford. A pre-approval letter reflects what the bank is willing to lend — not what leaves you with financial breathing room for maintenance, emergencies, property tax increases, and the inevitable costs of homeownership that do not show up in a mortgage payment. The gap between what the bank will lend and what you can actually afford is where financial stress lives.</p>
+            <p>The total interest figure in the payment calculator is often the most clarifying number on this page. On a $300,000 loan at 7% over 30 years, total interest paid exceeds $418,000 — meaning you pay well over twice the loan amount by the end. This does not mean buying is wrong, but it changes how you think about extra principal payments, shorter loan terms, and the real cost of trading up to a more expensive home.</p>
+          </div>
+        </div>
 
-        <a href="/articles/how-much-house-can-i-afford" className="tool-article-link">
-          📖 Read: How Much House Can I Afford on My Salary? →
-        </a>
-      </div>
-    </Shell>
+        {/* REAL-WORLD EXAMPLE */}
+        <div className="mtg-realworld">
+          <p className="mtg-realworld-title">📊 Real-world example: Two buyers, same income, different outcomes</p>
+          <div className="mtg-realworld-row">
+            <div className="mtg-realworld-cell">
+              <p className="mtg-realworld-cell-label">Buyer A: 20% down, 760 credit score, 7.0% rate</p>
+              <p className="mtg-realworld-cell-val">$350,000 home</p>
+              <p className="mtg-realworld-cell-sub">$70k down · $1,863/month principal and interest · $391k total interest</p>
+            </div>
+            <div className="mtg-realworld-cell">
+              <p className="mtg-realworld-cell-label">Buyer B: 5% down, 660 credit score, 7.75% rate</p>
+              <p className="mtg-realworld-cell-val">$350,000 home</p>
+              <p className="mtg-realworld-cell-sub">$17.5k down · $2,382/month principal and interest + PMI · $525k total interest</p>
+            </div>
+          </div>
+          <p style={{ fontSize: "12px", color: "#78350f", marginTop: ".75rem" }}>
+            Buyer B pays <strong>$519 more per month</strong> and <strong>$134,000 more in total interest</strong> — for the exact same house. The difference? Down payment amount and credit score. Every percentage point in down payment and every 20 points in credit score directly affect what you can afford.
+          </p>
+        </div>
+
+        {/* TIPS */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">How to strengthen your mortgage position</p>
+          <div className="mtg-tip-grid">
+            <div>
+              <p className="mtg-tip-num">01</p>
+              <p className="mtg-tip-title">Improve your credit score first</p>
+              <p className="mtg-tip-body">Your interest rate is primarily determined by your credit score. The difference between a 680 and 760 score can be 0.5-1% in rate — on a $300,000 mortgage, that is $100+ per month and over $36,000 over the life of the loan. Spending 6-12 months improving your score before applying is often the highest-return move available.</p>
+            </div>
+            <div>
+              <p className="mtg-tip-num">02</p>
+              <p className="mtg-tip-title">Pay down existing debt before applying</p>
+              <p className="mtg-tip-body">Every dollar of monthly debt payment reduces the mortgage you can qualify for by roughly $12-15 in loan amount. Paying off a $300/month car loan before applying can increase your qualifying mortgage by $40,000+, depending on your lender and rate.</p>
+            </div>
+            <div>
+              <p className="mtg-tip-num">03</p>
+              <p className="mtg-tip-title">Shop multiple lenders</p>
+              <p className="mtg-tip-body">Rate offers for the same borrower can vary by 0.5% or more between lenders. Getting quotes from at least three lenders takes a few hours and can save tens of thousands of dollars. Multiple credit inquiries within a 45-day window count as a single inquiry for scoring purposes.</p>
+            </div>
+            <div>
+              <p className="mtg-tip-num">04</p>
+              <p className="mtg-tip-title">Consider a 15-year term</p>
+              <p className="mtg-tip-body">A 15-year mortgage typically carries a rate 0.5-0.75% lower than a 30-year, and total interest paid is dramatically less. The monthly payment is higher, but if the 28% rule still holds at the shorter term, the long-term savings are substantial.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* FAQ */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">Frequently asked questions</p>
+          {FAQ.map((item, i) => (
+            <div className="mtg-faq-item" key={i}>
+              <p className="mtg-faq-q">{item.q}</p>
+              <p className="mtg-faq-a">{item.a}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mtg-disclaimer">
+            This tool provides estimates for informational purposes only and does not constitute financial advice. Actual mortgage terms, rates, and qualification requirements vary by lender.
+          </div>
+
+
+      </main></Frame>
+    </>
   )
 }
