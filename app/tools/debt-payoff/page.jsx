@@ -131,7 +131,7 @@ export default function DebtPayoffPage(){
         <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
           <span style={{fontSize:"11px",letterSpacing:".08em",textTransform:"uppercase",color:"#888",whiteSpace:"nowrap"}}>Extra monthly payment</span>
           <span style={{fontSize:".9rem",color:"#aaa"}}>$</span>
-          <input style={{flex:1,border:"none",borderBottom:"1.5px solid #e0dbd3",background:"transparent",fontFamily:"'DM Mono',monospace",fontSize:"1rem",color:"#1a1a1a",padding:".3rem 0",outline:"none"}} type="number" min="0" placeholder="0" value={extra} onChange={e=>setExtra(e.target.value)}/>
+          <input style={{flex:1,minWidth:0,width:"100%",border:"none",borderBottom:"1.5px solid #e0dbd3",background:"transparent",fontFamily:"'DM Mono',monospace",fontSize:"1rem",color:"#1a1a1a",padding:".3rem 0",outline:"none"}} type="number" min="0" placeholder="0" value={extra} onChange={e=>setExtra(e.target.value)}/>
         </div>
 
         {results&&results.neverPaidOff&&(
