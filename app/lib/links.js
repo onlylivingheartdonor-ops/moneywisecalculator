@@ -19,7 +19,7 @@ export const RELATED_LINKS = [
   { label: "Capital Gains Tax Calculator", href: "/tools/capital-gains-tax" },
   { label: "Roth vs Traditional IRA", href: "/tools/roth-vs-traditional" },
   { label: "Rent vs Buy Estimator", href: "/tools/rent-vs-buy" },
-  { label: "CD Penalty Calculator", href: "https://www.cdpenaltycalc.com" }
+  { label: "CD Penalty Calculator", href: "/tools/cd-penalty" }
 ];
 
 // The calculators on this site (home page cards and article links)
@@ -31,6 +31,7 @@ export const ALL_TOOLS = [
   { slug: "subscriptions", icon: "🔁", title: "Subscription Cost Calculator", description: "Add up what your subscriptions cost and what cancelling could become.", color: "#0e7490" },
   { slug: "single-debt-payoff", icon: "🧮", title: "Debt Payoff Calculator", description: "See how long one loan or balance takes to pay off and what extra payments save.", color: "#0f6e56" },
   { slug: "high-yield-savings", icon: "🏦", title: "High-Yield Savings & CD Calculator", description: "Work out the interest a savings account or CD would earn.", color: "#166534" },
+  { slug: "cd-penalty", icon: "⏳", title: "CD Penalty Calculator", description: "See what breaking a CD early would cost you.", color: "#0891b2" },
   { slug: "freelance-rate", icon: "💼", title: "Freelance Rate Calculator", description: "Find the hourly rate that covers income, expenses and taxes.", color: "#6d28d9" },
   { slug: "capital-gains-tax", icon: "📊", title: "Capital Gains Tax Calculator", description: "Estimate federal tax on a sale for 2026 or 2027.", color: "#1e4a76" },
   { slug: "life-insurance", icon: "☂️", title: "Life Insurance Coverage Calculator", description: "Estimate how much coverage your household may need.", color: "#1d4ed8" },
