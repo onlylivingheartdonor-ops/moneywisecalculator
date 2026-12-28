@@ -124,7 +124,6 @@ export default function HomePage() {
         @media (max-width: 700px) {
           .mw-tools-grid { grid-template-columns: 1fr; }
           .mw-why-grid { grid-template-columns: 1fr; }
-          .mw-nav-links { display: none; }
           .mw-article-meta { display: none; }
           .mw-story-card { flex-direction: column; text-align: center; }
         }

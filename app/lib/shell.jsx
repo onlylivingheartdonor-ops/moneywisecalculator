@@ -20,7 +20,7 @@ const shellCss = `
   .mw-footer-links a { color: #888; }
   .mw-footer-disclaimer { font-size: 11px; color: #aaa; margin-top: .4rem; line-height: 1.5; max-width: 540px; }
   .mw-page-wrap { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
-  @media (max-width: 700px) { .mw-nav-links { display: none; } }
+  @media (max-width: 700px) { .mw-nav-links { gap: 1rem; } }
 `
 
 export function Shell({ children }) {
