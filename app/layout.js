@@ -69,7 +69,11 @@ export default function RootLayout({ children }) {
           }}
         />
     </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Cloudflare Web Analytics */}
+        <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b1b1298a6ed2419288461c5be9db7733"}'></script>
+      </body>
     </html>
   );
 }

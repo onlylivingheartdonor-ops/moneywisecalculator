@@ -17,6 +17,7 @@ export default function Privacy() {
       <p>The calculators do not save what you type. Cookies on this site come from Google AdSense and its advertising partners.</p>
       
       <h2>Third-Party Services</h2>
+      <p>We use Cloudflare Web Analytics to count visits and measure page speed.</p>
       <p>We use Google AdSense to display advertisements. Google may use cookies to serve ads based on your prior visits to this website. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</p>
       
       <h2>Contact</h2>
