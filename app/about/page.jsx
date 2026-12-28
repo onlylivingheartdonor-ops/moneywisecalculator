@@ -1,3 +1,4 @@
+import { TopNav } from "../lib/shell"
 export const metadata = {
   title: "About David Graham | MoneyWise Calculator",
   alternates: { canonical: "https://www.moneywisecalculator.com/about" },
@@ -7,6 +8,8 @@ import Image from "next/image"
 
 export default function About() {
   return (
+    <>
+    <TopNav />
     <main style={{ maxWidth: "780px", margin: "0 auto", padding: "2rem 1.5rem", fontFamily: "system-ui, -apple-system, sans-serif" }}>
       
       <h1>About David Graham</h1>
@@ -41,5 +44,6 @@ export default function About() {
       <h2>Contact</h2>
       <p>Email: david@moneywisecalculator.com</p>
     </main>
+    </>
   )
 }

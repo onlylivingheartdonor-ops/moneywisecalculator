@@ -52,3 +52,23 @@ export function Shell({ children }) {
     </>
   )
 }
+
+
+// Top bar only, for the plain text pages. No global reset, so their spacing is unchanged.
+export function TopNav() {
+  const navCss = shellCss.split("\n").filter(l => l.includes("@import") || l.includes(".mw-nav")).join("\n")
+  return (
+    <>
+      <style>{navCss + " body { margin: 0; } .mw-nav a { text-decoration: none; }"}</style>
+      <nav className="mw-nav" style={{ fontFamily: "'DM Mono', monospace" }}>
+        <div className="mw-nav-inner">
+          <Link href="/" className="mw-nav-logo">MoneyWise<em>Calculator</em></Link>
+          <div className="mw-nav-links">
+            <Link href="/#tools">Tools</Link>
+            <Link href="/articles">Articles</Link>
+          </div>
+        </div>
+      </nav>
+    </>
+  )
+}

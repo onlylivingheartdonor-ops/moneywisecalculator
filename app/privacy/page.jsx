@@ -1,3 +1,4 @@
+import { TopNav } from "../lib/shell"
 export const metadata = {
   title: "Privacy Policy | MoneyWise Calculator",
   alternates: { canonical: "https://www.moneywisecalculator.com/privacy" },
@@ -5,6 +6,8 @@ export const metadata = {
 
 export default function Privacy() {
   return (
+    <>
+    <TopNav />
     <main style={{ maxWidth: "780px", margin: "0 auto", padding: "2rem 1.5rem", fontFamily: "system-ui, -apple-system, sans-serif" }}>
       
       <h1>Privacy Policy</h1>
@@ -26,5 +29,6 @@ export default function Privacy() {
       <h2>Your Rights</h2>
       <p>You may request access to or deletion of any personal data we hold. Contact us at the email above.</p>
     </main>
+    </>
   )
 }

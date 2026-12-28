@@ -1,3 +1,4 @@
+import { TopNav } from "../lib/shell"
 export const metadata = {
   title: "From Bankruptcy to $400,000 | MoneyWise Calculator",
   alternates: { canonical: "https://www.moneywisecalculator.com/my-debt-story" },
@@ -5,6 +6,8 @@ export const metadata = {
 
 export default function MyDebtStory() {
   return (
+    <>
+    <TopNav />
     <main style={{ maxWidth: "780px", margin: "0 auto", padding: "2rem 1.5rem", fontFamily: "system-ui, -apple-system, sans-serif" }}>
       
       <h1>From Bankruptcy to $400,000</h1>
@@ -91,5 +94,6 @@ export default function MyDebtStory() {
         <p>David Graham — Macon, GA — June 2026</p>
       </div>
     </main>
+    </>
   )
 }
