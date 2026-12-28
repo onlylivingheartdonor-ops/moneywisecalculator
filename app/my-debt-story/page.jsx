@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "From Bankruptcy to $400,000 | MoneyWise Calculator",
+  alternates: { canonical: "https://www.moneywisecalculator.com/my-debt-story" },
+}
+
 export default function MyDebtStory() {
   return (
     <main style={{ maxWidth: "780px", margin: "0 auto", padding: "2rem 1.5rem", fontFamily: "system-ui, -apple-system, sans-serif" }}>
@@ -56,7 +61,7 @@ export default function MyDebtStory() {
       <p>I also left Los Angeles during this time. Lowering my cost of living was one of the smartest financial moves I ever made. You can't save your way out of a 42% rent-to-income ratio. Sometimes you have to change the equation by changing your location.</p>
 
       <h2>Today (2026)</h2>
-      <p>Today, my net worth is over $400,000. My portfolio generates more than $10,000 per month in passive income.</p>
+      <p>By mid-2026, my net worth had passed $400,000.</p>
       <p>The first $100,000 took the longest – about 10 years from bankruptcy. The next $300,000 came faster because the returns started compounding. That's the magic of exponential growth. It feels slow at first, then it isn't.</p>
       <p>I don't say this to brag. I say this to prove it's possible. I was sitting in a car in Los Angeles in 2004 with nothing. Twenty-two years later, I have financial freedom.</p>
       <p>If you're carrying debt right now, you're not broken. You're not immoral. You're just in the hard part of the curve. The math works. Time works. Small consistent payments work.</p>
@@ -68,8 +73,8 @@ export default function MyDebtStory() {
 
       <h2>Try My Calculators</h2>
       <ul>
-        <li><a href="/">Debt Reducing Calculator</a> – for a single debt like a personal loan, auto loan, or student loan</li>
-        <li><a href="https://creditcarddebtpayoffcalculator.com">Credit Card Debt Payoff Calculator</a> – for multiple cards with different balances and rates</li>
+        <li><a href="https://www.debtreducingcalculator.com">Debt Reducing Calculator</a> – for a single debt like a personal loan, auto loan, or student loan</li>
+        <li><a href="https://www.creditcarddebtpayoffcalculator.com">Credit Card Debt Payoff Calculator</a> – for multiple cards with different balances and rates</li>
       </ul>
 
       <h2>What I Believe</h2>

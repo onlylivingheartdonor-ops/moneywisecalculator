@@ -1,5 +1,3 @@
-"use client"
-export const runtime = 'edge'
 import { Shell } from "../../lib/shell"
 import { ALL_TOOLS } from "../../lib/links"
 import Link from "next/link"
@@ -14,7 +12,7 @@ const ARTICLES = {
     { heading: "The 28% rule — and why it's a ceiling, not a target",
       body: `Most lenders use the 28% front-end DTI rule as a qualifying threshold: your total housing costs (principal, interest, property taxes, and insurance — collectively called PITI) shouldn't exceed 28% of your gross monthly income.\n\nOn a $80,000 annual salary, that's $1,867/month in total housing costs. On a $120,000 household income, it's $2,800/month.\n\nBut 28% is a ceiling, not a target. Many financial planners recommend keeping housing costs at 25% or below — leaving room for retirement contributions, emergency savings, and the costs of homeownership that don't show up in a mortgage payment.\n\nExpenses that catch new homeowners off guard: property taxes vary enormously by location (0.5% to 2.5%+ annually), homeowner's insurance typically runs $800–2,000/year, HOA fees can add $200–600/month, and the "1% rule" suggests budgeting 1% of home value annually for maintenance and repairs.` },
     { heading: "Back-end DTI: the number lenders actually care about",
-      body: `Front-end DTI covers just housing. Back-end DTI includes all monthly debt payments — housing, car loans, student loans, credit cards, and any other installment debt.\n\nMost conventional lenders cap back-end DTI at 43%. FHA loans can go to 50% with compensating factors. But qualifying and comfortable are different thresholds.\n\nIf you have $500/month in car payments and $300/month in student loans, that $800 comes directly off your housing budget. On an $80,000 salary, your effective maximum housing payment drops from $1,867 to $1,067.\n\nThis is why paying down existing debt before applying for a mortgage — even if it seems counterintuitive — can meaningfully increase what you qualify for.` },
+      body: `Front-end DTI covers just housing. Back-end DTI includes all monthly debt payments — housing, car loans, student loans, credit cards, and any other installment debt.\n\nMost conventional lenders cap back-end DTI at 43%. FHA loans can go to 50% with compensating factors. But qualifying and comfortable are different thresholds.\n\nA more cautious guideline, and the one our mortgage calculator uses, keeps housing plus debts under 36%. If you have $500/month in car payments and $300/month in student loans on an $80,000 salary, your maximum housing payment drops from $1,867 to $1,600.\n\nThis is why paying down existing debt before applying for a mortgage — even if it seems counterintuitive — can meaningfully increase what you qualify for.` },
     { heading: "What income actually buys at current rates",
       body: `At a 7% interest rate on a 30-year fixed mortgage:\n\n$60,000/year → approximately $220,000–$240,000 home price (20% down)\n$80,000/year → approximately $290,000–$320,000 home price (20% down)\n$100,000/year → approximately $360,000–$400,000 home price (20% down)\n$150,000/year → approximately $540,000–$600,000 home price (20% down)\n\nThese assume no other significant monthly debts. Every $100 in monthly debt reduces your buying power by roughly $12,000–15,000.\n\nThese are maximum figures — not recommendations. Many financial advisors suggest buying at 3–4x annual income rather than the 5–6x that 28% DTI technically allows.` },
     { heading: "The down payment question",
@@ -96,8 +94,23 @@ const ARTICLES = {
 
 }
 
-export default function ArticlePage({ params }) {
-  const article = ARTICLES[params.slug]
+export function generateStaticParams() {
+  return Object.keys(ARTICLES).map(slug => ({ slug }))
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const article = ARTICLES[slug]
+  if (!article) return {}
+  return {
+    title: `${article.title} | MoneyWise Calculator`,
+    alternates: { canonical: `https://www.moneywisecalculator.com/articles/${slug}` },
+  }
+}
+
+export default async function ArticlePage({ params }) {
+  const { slug } = await params
+  const article = ARTICLES[slug]
   if (!article) {
     return (
       <Shell>

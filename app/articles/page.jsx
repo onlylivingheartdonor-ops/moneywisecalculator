@@ -1,4 +1,8 @@
-"use client"
+export const metadata = {
+  title: "Guides and Articles | MoneyWise Calculator",
+  alternates: { canonical: "https://www.moneywisecalculator.com/articles" },
+}
+
 import Link from "next/link"
 import { Shell } from "../lib/shell"
 

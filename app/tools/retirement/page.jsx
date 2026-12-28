@@ -64,7 +64,7 @@ export default function RetirementPage() {
   const gap=g-total
   const onTrack=gap<=0
   const real=total/Math.pow(1+i/100,years)
-  const neededMo=gap>0&&mr>0?gap/((Math.pow(1+mr,months)-1)/mr):0
+  const neededMo=gap>0&&months>0?(mr>0?gap/((Math.pow(1+mr,months)-1)/mr):gap/months):0
 
   return (
     <Shell>

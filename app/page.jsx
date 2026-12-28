@@ -1,5 +1,7 @@
 import Link from "next/link"
-import { RELATED_LINKS as ALL_TOOLS } from "./lib/links"
+import { ALL_TOOLS } from "./lib/links"
+
+export const metadata = { alternates: { canonical: "https://www.moneywisecalculator.com" } }
 
 const ARTICLES = [
   { slug: "how-much-house-can-i-afford", title: "How Much House Can I Afford on My Salary?", date: "May 2025", readTime: "6 min read", excerpt: "The 28% rule, DTI limits, and a realistic look at what lenders will approve — vs what you can actually live with." },
@@ -154,7 +156,7 @@ export default function HomePage() {
       <div className="mw-story-banner">
         <div className="mw-story-card">
           <div className="mw-story-text">
-            📖 <strong>From bankruptcy to $400,000 net worth</strong> — I filed in 2004. Here's how I recovered and built $10k/month passive income.
+            📖 <strong>From bankruptcy in 2004 to a $400,000 net worth by 2026.</strong> Here's how I recovered.
           </div>
           <Link href="/my-debt-story" className="mw-story-link">Read my story →</Link>
         </div>

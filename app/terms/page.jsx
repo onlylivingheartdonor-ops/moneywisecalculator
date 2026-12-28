@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "Terms of Service | MoneyWise Calculator",
+  alternates: { canonical: "https://www.moneywisecalculator.com/terms" },
+}
+
 export default function Terms() {
   return (
     <main style={{ maxWidth: "780px", margin: "0 auto", padding: "2rem 1.5rem", fontFamily: "system-ui, -apple-system, sans-serif" }}>

@@ -50,9 +50,10 @@ function monthlyPayment(p, r, y) {
   const mr = r / 100 / 12, n = y * 12
   return p * (mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1)
 }
-function maxAffordable(gm, r, y, dp, tax, ins, hoa) {
+function maxAffordable(gm, r, y, dp, tax, ins, hoa, debts) {
   const mr = r / 100 / 12, n = y * 12
-  const maxPITI = gm * 0.28
+  // Housing up to 28% of income, and housing plus other debts up to 36%
+  const maxPITI = Math.min(gm * 0.28, gm * 0.36 - debts)
   const maxPI = maxPITI - tax - ins - hoa
   if (maxPI <= 0) return 0
   if (r === 0) return maxPI * n / (1 - dp / 100)
@@ -81,7 +82,7 @@ export default function MortgagePage() {
   const taxMo = parseFloat(tax) || 0
   const insMo = parseFloat(ins) || 0
   const hoaMo = parseFloat(hoa) || 0
-  const maxPrice = maxAffordable(gm, r, years, downPct, taxMo, insMo, hoaMo)
+  const maxPrice = maxAffordable(gm, r, years, downPct, taxMo, insMo, hoaMo, parseFloat(debts) || 0)
   const downAmt = maxPrice * downPct / 100
   const maxPI = maxPrice > 0 ? monthlyPayment(maxPrice - downAmt, r, years) : 0
   const maxPITI = maxPI + taxMo + insMo + hoaMo
@@ -164,6 +165,9 @@ export default function MortgagePage() {
                 </div>
               </div>
             </div>
+            {maxPrice <= 0 && gm > 0 && (
+              <p role="alert" style={{ color: "#b91c1c", fontSize: "13px", lineHeight: 1.6 }}>With these debts and costs, this income does not leave room for a mortgage payment under the 28% and 36% guidelines.</p>
+            )}
             {maxPrice > 0 && (
               <>
                 <div className="tool-result-hero">

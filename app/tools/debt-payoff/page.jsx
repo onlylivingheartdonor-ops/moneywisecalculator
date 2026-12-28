@@ -18,7 +18,7 @@ const css = `
   .name-inp::placeholder{color:#ccc;}
   .rm-btn{background:none;border:none;cursor:pointer;color:#ddd;font-size:.9rem;padding:.2rem;transition:color .15s;}
   .rm-btn:hover{color:#b91c1c;}
-  .fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+  .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;}
   .fl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#aaa;display:block;margin-bottom:.25rem;}
   .fw{position:relative;}
   .fp{position:absolute;left:0;bottom:.35rem;font-size:.9rem;color:#aaa;}
@@ -49,26 +49,32 @@ const METHODS=[{key:"snowball",label:"Snowball",desc:"Smallest balance first"},{
 function fmt(n){return "$"+Math.round(n).toLocaleString("en-US")}
 function fmtDec(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 
+// The total monthly payment stays the same, so a paid-off card's payment moves to the next card.
 function simulate(cards,extra){
-  if(!cards.length||cards.every(c=>!c.balance))return null
-  let balances=cards.map(c=>({...c,remaining:parseFloat(c.balance)||0}))
-  const ex=parseFloat(extra)||0
+  const balances=cards.map(c=>({remaining:parseFloat(c.balance)||0,rate:(parseFloat(c.rate)||0)/100/12,min:parseFloat(c.min)||0})).filter(c=>c.remaining>0)
+  if(!balances.length)return null
+  const budget=balances.reduce((s,b)=>s+b.min,0)+Math.max(parseFloat(extra)||0,0)
   let months=0,totalInterest=0
   while(balances.some(b=>b.remaining>0)&&months<600){
+    let left=budget
     balances.forEach(b=>{
       if(b.remaining<=0)return
-      const r=(parseFloat(b.rate)||0)/100/12
-      const interest=b.remaining*r
+      const interest=b.remaining*b.rate
       totalInterest+=interest
       b.remaining+=interest
-      const payment=Math.min(parseFloat(b.min)||0,b.remaining)
+      const payment=Math.min(b.min,b.remaining,left)
       b.remaining-=payment
+      left-=payment
+    })
+    balances.forEach(b=>{
+      const payment=Math.min(b.remaining,left)
+      b.remaining-=payment
+      left-=payment
       if(b.remaining<0.01)b.remaining=0
     })
-    if(ex>0){const t=balances.find(b=>b.remaining>0);if(t)t.remaining=Math.max(0,t.remaining-ex)}
     months++
   }
-  return{months,totalInterest}
+  return{months,totalInterest,neverPaidOff:balances.some(b=>b.remaining>0)}
 }
 
 let _id=10
@@ -111,6 +117,7 @@ export default function DebtPayoffPage(){
               <div className="fl">Balance<div className="fw"><span className="fp">$</span><input className="fi" type="number" min="0" placeholder="0" value={c.balance} onChange={e=>update(c.id,"balance",e.target.value)}/></div></div>
               <div className="fl">APR<div className="fw"><input className="fi np" type="number" min="0" step="0.01" placeholder="0" value={c.rate} onChange={e=>update(c.id,"rate",e.target.value)}/><span className="fs">%</span></div></div>
               <div className="fl">Min payment<div className="fw"><span className="fp">$</span><input className="fi" type="number" min="0" placeholder="0" value={c.min} onChange={e=>update(c.id,"min",e.target.value)}/></div></div>
+              <div className="fl">Hate it (1–10)<div className="fw"><input className="fi np" type="number" min="1" max="10" placeholder="5" value={c.priority} onChange={e=>update(c.id,"priority",e.target.value)}/></div></div>
             </div>
           </div>
         ))}
@@ -127,11 +134,14 @@ export default function DebtPayoffPage(){
           <input style={{flex:1,border:"none",borderBottom:"1.5px solid #e0dbd3",background:"transparent",fontFamily:"'DM Mono',monospace",fontSize:"1rem",color:"#1a1a1a",padding:".3rem 0",outline:"none"}} type="number" min="0" placeholder="0" value={extra} onChange={e=>setExtra(e.target.value)}/>
         </div>
 
-        {results&&(
+        {results&&results.neverPaidOff&&(
+          <p role="alert" style={{color:"#b91c1c",fontSize:"13px",lineHeight:1.6}}>These payments are too small to pay off the debt. Enter a minimum payment for each card, or add more to the extra monthly payment.</p>
+        )}
+        {results&&!results.neverPaidOff&&(
           <>
             <div className="hero">
               <p className="hero-ey">Payoff estimate — {METHODS.find(m=>m.key===method)?.label} method</p>
-              <p className="hero-val">{results.months>=600?"50+ yrs":results.months<12?`${results.months} mo`:`${Math.floor(results.months/12)}y ${results.months%12}m`}</p>
+              <p className="hero-val">{results.months<12?`${results.months} mo`:`${Math.floor(results.months/12)}y ${results.months%12}m`}</p>
               <p className="hero-sub">Total balance: {fmt(totalBalance)}</p>
             </div>
             <div className="rg">

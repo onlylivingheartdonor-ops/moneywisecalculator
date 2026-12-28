@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "About David Graham | MoneyWise Calculator",
+  alternates: { canonical: "https://www.moneywisecalculator.com/about" },
+}
+
 import Image from "next/image"
 
 export default function About() {
@@ -27,7 +32,7 @@ export default function About() {
       
       <h2>My Personal Background</h2>
       <p>In 2004, I filed for bankruptcy. I had over $22,000 in credit card debt, a car note I couldn't afford, and no savings. An at-fault accident with lapsed insurance drained what little I had left. I was living in Los Angeles on a teacher's salary with rent that ate 42% of my pay.</p>
-      <p>Today, my net worth exceeds $400,000. My portfolio generates over $10,000 per month in passive income. I'm not special. I just learned the math and stuck with it.</p>
+      <p>By mid-2026, my net worth had passed $400,000. I'm not special. I just learned the math and stuck with it.</p>
       
       <h2>Why I Built MoneyWise</h2>
       <p>Most financial calculators are built by developers who understand math but not psychology. I built these tools using instructional design principles – the same methodology I use for Fortune 500 training programs. Every element is designed to help you understand and act, not just calculate.</p>
@@ -35,7 +40,6 @@ export default function About() {
       
       <h2>Contact</h2>
       <p>Email: david@moneywisecalculator.com</p>
-      <p>Mail: David Graham, 2811 Vinveville Ave, Macon, GA 31204-2831</p>
     </main>
   )
 }

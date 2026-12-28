@@ -1,11 +1,9 @@
+export const viewport = { width: "device-width", initialScale: 1, maximumScale: 5 };
+
 export const metadata = {
   title: "MoneyWise Calculator | Free Personal Finance Tools",
   description: "Free calculators for mortgage affordability, retirement savings, emergency funds, debt payoff, and more. Make smarter money decisions with tools that do the math for you.",
   
-  alternates: {
-    canonical: "https://www.moneywisecalculator.com",           // ← MUST CHANGE
-  },
-
   openGraph: {
     title: "MoneyWise Calculator | Free Personal Finance Tools",
     description: "Free calculators for mortgage affordability, retirement savings, emergency funds, debt payoff, and more. Make smarter money decisions with tools that do the math for you.",
@@ -38,18 +36,6 @@ export const metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
-
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
   },
 
   authors: [{name: "David Graham" }],

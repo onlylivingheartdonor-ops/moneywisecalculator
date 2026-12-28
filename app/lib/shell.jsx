@@ -41,7 +41,7 @@ export function Shell({ children }) {
         <div className="mw-footer-inner">
           <div>
             <p className="mw-footer-logo">MoneyWise<em>Calculator</em></p>
-            <p className="mw-footer-disclaimer">Free personal finance calculators for informational purposes only. Not financial advice. Consult a qualified professional for major financial decisions. This site may use cookies and analytics.</p>
+            <p className="mw-footer-disclaimer">Free personal finance calculators for informational purposes only. Not financial advice. Consult a qualified professional for major financial decisions. This site may use advertising cookies.</p>
           </div>
           <div className="mw-footer-links">
             <Link href="/privacy">Privacy Policy</Link>
