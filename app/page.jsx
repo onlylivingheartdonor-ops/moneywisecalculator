@@ -162,7 +162,7 @@ export default function HomePage() {
       </div>
 
       {/* TOOLS */}
-      <div className="mw-section" id="tools">
+      <div className="mw-section" id="tools" style={{ scrollMarginTop: "70px" }}>
         <div className="mw-section-header">
           <h2 className="mw-section-title">Calculators</h2>
         </div>

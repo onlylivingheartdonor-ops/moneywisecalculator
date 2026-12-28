@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react"
 import { Shell } from "../../lib/shell"
+import BackButton from "../../lib/back"
 
 const css = `
   .hy-title { font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3rem);line-height:1.1;border-bottom:2px solid #1a1a1a;padding-bottom:1.25rem;margin-bottom:1.5rem; }
@@ -34,6 +35,7 @@ export default function HighYieldSavingsPage() {
   return (
     <Shell>
       <style>{css}</style>
+      <BackButton padding="0 0 1.25rem" />
       <h1 className="hy-title">High-Yield Savings<br /><em>&amp; CD Calculator</em></h1>
       <p className="hy-small">Calculate the interest earned on a high-yield savings account or certificate of deposit, and compare how often it compounds.</p>
 
@@ -69,6 +71,7 @@ export default function HighYieldSavingsPage() {
         <h3>Safety and tax</h3>
         <p className="hy-small">Deposits at FDIC-insured banks are covered up to $250,000 per depositor, per bank, for each ownership category. Interest is taxable as ordinary income, and this calculator shows the amount before tax.</p>
       </div>
+      <BackButton padding="0" />
     </Shell>
   )
 }
