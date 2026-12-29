@@ -166,7 +166,7 @@ export default function Page() {
             </div>
             <div className="mtg-info-item">
               <p className="mtg-info-title">PMI</p>
-              <p className="mtg-info-body">Private Mortgage Insurance is required by most lenders when the down payment is below 20%. It typically costs 0.5-1.5% of the loan annually and is cancelled automatically once you reach 20% equity.</p>
+              <p className="mtg-info-body">Private Mortgage Insurance is required by most lenders when the down payment is below 20%. It typically costs 0.5-1.5% of the loan annually and you can ask to have it removed once you reach 20% equity. It generally ends automatically at 22% equity, based on your original payment schedule.</p>
             </div>
             <div className="mtg-info-item">
               <p className="mtg-info-title">The 28% rule as a starting point</p>
@@ -217,7 +217,7 @@ export default function Page() {
             <div>
               <p className="mtg-tip-num">02</p>
               <p className="mtg-tip-title">Pay down existing debt before applying</p>
-              <p className="mtg-tip-body">Every dollar of monthly debt payment reduces the mortgage you can qualify for by roughly $12-15 in loan amount. Paying off a $300/month car loan before applying can increase your qualifying mortgage by $40,000+, depending on your lender and rate.</p>
+              <p className="mtg-tip-body">Every dollar of monthly debt payment reduces the mortgage you can qualify for by roughly $150 in loan amount (at 7% over 30 years), when your total debts are the limit. Paying off a $300/month car loan before applying can increase your qualifying mortgage by $40,000+, depending on your lender and rate.</p>
             </div>
             <div>
               <p className="mtg-tip-num">03</p>

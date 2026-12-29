@@ -129,13 +129,13 @@ export default function Page() {
           <p className="stb-section-title">Why free trial charges are so common</p>
           <div className="stb-prose">
             <p>Subscription companies have spent years optimizing the psychology of trials and renewals. The free trial lowers the barrier to entry — you get full access with no immediate cost. But the payment information you provide at signup is held in anticipation of conversion. The trial end date is carefully chosen to give you just enough time to form a habit, but not quite enough time to remember to cancel.</p>
-            <p>Studies consistently find that more than 40% of free trial users forget to cancel and are charged. Many continue paying for months before noticing the charge. The average person who forgets to cancel a streaming trial pays for 3-4 months before cancelling — often only after seeing it on a bank statement.</p>
+            <p>It is easy to forget a free trial until the charge shows up on a bank statement, sometimes after several months of paying for something you never use.</p>
             <p>The FTC's 2024 click-to-cancel rule was struck down by a federal appeals court in July 2025, so do not count on it. The best protection is to cancel early rather than fight a charge later.</p>
           </div>
           <div className="stb-info-grid">
             <div className="stb-info-item">
-              <p className="stb-info-title">40% forget to cancel</p>
-              <p className="stb-info-body">Studies show over 40% of free trial users forget to cancel and get charged. Most continue paying for several months before noticing.</p>
+              <p className="stb-info-title">Easy to forget</p>
+              <p className="stb-info-body">A trial that turns into a paid plan can go unnoticed for months. Check your statements.</p>
             </div>
             <div className="stb-info-item">
               <p className="stb-info-title">Subscription inertia</p>

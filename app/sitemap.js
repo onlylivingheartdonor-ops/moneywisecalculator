@@ -12,7 +12,7 @@ const PAGES = [
   ["/privacy", "2026-12-29", 0.3],
   ["/terms", "2026-12-28", 0.3],
   ["/articles", "2026-12-28", 0.7],
-  ["/tools/mortgage", "2026-12-28", 0.9],
+  ["/tools/mortgage", "2026-12-29", 0.9],
   ["/tools/retirement", "2026-12-28", 0.9],
   ["/tools/debt-payoff", "2026-12-28", 0.9],
   ["/tools/emergency-fund", "2026-12-28", 0.9],
