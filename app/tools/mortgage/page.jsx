@@ -162,8 +162,8 @@ export default function Page() {
             </div>
             <div className="mtg-result-cell">
               <p className="mtg-result-cell-label">25% of take-home pay (my rule)</p>
-              <p className="mtg-result-cell-val green">$160,000</p>
-              <p className="mtg-field-hint">$1,250 a month, all housing costs included.</p>
+              <p className="mtg-result-cell-val green">Under $160,000</p>
+              <p className="mtg-field-hint">$1,250 a month has to cover utilities and upkeep too. $160,000 counts only the loan, taxes and insurance.</p>
             </div>
             <div className="mtg-result-cell">
               <p className="mtg-result-cell-label">What you need</p>
