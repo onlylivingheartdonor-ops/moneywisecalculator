@@ -1,5 +1,7 @@
 import { getArticles } from "./lib/articles"
 
+export const dynamic = "force-static"
+
 const SITE = "https://www.moneywisecalculator.com"
 
 const PAGES = [
