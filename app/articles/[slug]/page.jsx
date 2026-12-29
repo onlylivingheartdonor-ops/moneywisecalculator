@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }) {
         .art-pg-header { border-bottom: 2px solid #1a1a1a; padding-bottom: 1.5rem; margin-bottom: 2rem; }
         .art-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #b45309; margin-bottom: .5rem; }
         .art-pg-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; margin-bottom: 1rem; }
-        .art-pg-meta { font-size: 12px; color: #888; display: flex; gap: 1rem; }
+        .art-pg-meta { font-size: 12px; color: #888; display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
         .art-intro { font-size: 14px; color: #444; line-height: 1.75; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e0dbd3; font-style: italic; }
         .art-section { margin-bottom: 2rem; }
         .art-h2 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: #1a1a1a; margin-bottom: .75rem; }
@@ -64,6 +64,8 @@ export default async function ArticlePage({ params }) {
         <p className="art-eyebrow">{article.category}</p>
         <h1 className="art-pg-title">{article.title}</h1>
         <div className="art-pg-meta">
+          <span>By <a href="/about" style={{ textDecoration: "underline" }}>David Graham</a></span>
+          <span>·</span>
           <span>{article.date}</span>
           <span>·</span>
           <span>{article.readTime}</span>

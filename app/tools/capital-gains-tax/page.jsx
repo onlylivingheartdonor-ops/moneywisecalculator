@@ -200,7 +200,7 @@ export default function Page() {
 
         {/* TAX BRACKETS REFERENCE */}
         <div className="igt-card">
-          <p className="igt-section-title">2025 Long-term capital gains tax brackets</p>
+          <p className="igt-section-title">2027 Long-term capital gains tax brackets</p>
           <div className="igt-prose">
             <p>Your long-term capital gains rate depends on your total taxable income including the gain itself:</p>
             <ul>

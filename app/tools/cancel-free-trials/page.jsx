@@ -88,11 +88,11 @@ const FAQ = [
   },
   {
     q: "Are companies required to make cancellation easy?",
-    a: "In the United States, the FTC's updated Click to Cancel rule (effective 2024-2025) requires companies to make cancellation as easy as sign-up. If you can cancel online, you must be able to do so with no more steps than it took to subscribe. Some states have additional protections. In practice, enforcement varies, and some companies still make cancellation deliberately difficult. If you encounter obstacles, you can dispute charges with your credit card issuer or file a complaint with the FTC."
+    a: "There is no nationwide click-to-cancel rule in the United States right now. The FTC adopted one in 2024, but a federal appeals court struck it down in July 2025 before it took effect. Some states have their own automatic-renewal and cancellation laws, so your protection depends partly on where you live. Some companies still make cancellation deliberately difficult. If you encounter obstacles, you can dispute charges with your credit card issuer or file a complaint with the FTC."
   },
   {
     q: "What if the service I want to cancel is not listed here?",
-    a: "Search for the service name plus 'cancel subscription' or 'cancel free trial' in your browser. Most services have a cancellation option in your account settings under a section called Billing, Subscription, Membership, or Plans. If you cannot find it, check the service's help center or contact their customer support directly. Under FTC rules, they are required to provide a straightforward cancellation method."
+    a: "Search for the service name plus 'cancel subscription' or 'cancel free trial' in your browser. Most services have a cancellation option in your account settings under a section called Billing, Subscription, Membership, or Plans. If you cannot find it, check the service's help center or contact their customer support directly. Keep a record of the date you asked to cancel."
   },
 ]
 
@@ -130,7 +130,7 @@ export default function Page() {
           <div className="stb-prose">
             <p>Subscription companies have spent years optimizing the psychology of trials and renewals. The free trial lowers the barrier to entry — you get full access with no immediate cost. But the payment information you provide at signup is held in anticipation of conversion. The trial end date is carefully chosen to give you just enough time to form a habit, but not quite enough time to remember to cancel.</p>
             <p>Studies consistently find that more than 40% of free trial users forget to cancel and are charged. Many continue paying for months before noticing the charge. The average person who forgets to cancel a streaming trial pays for 3-4 months before cancelling — often only after seeing it on a bank statement.</p>
-            <p>The FTC's Click to Cancel rule (effective 2024-2025) requires companies to make cancellation as easy as signup. This has improved the situation, but the best protection is still to cancel proactively rather than reactively.</p>
+            <p>The FTC's 2024 click-to-cancel rule was struck down by a federal appeals court in July 2025, so do not count on it. The best protection is to cancel early rather than fight a charge later.</p>
           </div>
           <div className="stb-info-grid">
             <div className="stb-info-item">
@@ -142,8 +142,8 @@ export default function Page() {
               <p className="stb-info-body">Companies rely on the hassle and friction of cancellation to keep you paying. Deliberately confusing account settings are a known industry pattern.</p>
             </div>
             <div className="stb-info-item">
-              <p className="stb-info-title">FTC Click to Cancel rule</p>
-              <p className="stb-info-body">US law now requires cancellation to be as easy as signup. Companies violating this can be reported to the FTC at reportfraud.ftc.gov.</p>
+              <p className="stb-info-title">Your state may protect you</p>
+              <p className="stb-info-body">Some states have their own cancellation laws. You can report a company that will not let you cancel to your state attorney general or to the FTC at reportfraud.ftc.gov.</p>
             </div>
             <div className="stb-info-item">
               <p className="stb-info-title">Virtual card protection</p>

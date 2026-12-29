@@ -1,15 +1,9 @@
 import Link from "next/link"
 import { ALL_TOOLS } from "./lib/links"
+import { getArticles } from "./lib/articles"
 
 export const metadata = { alternates: { canonical: "https://www.moneywisecalculator.com" } }
 
-const ARTICLES = [
-  { slug: "how-much-house-can-i-afford", title: "How Much House Can I Afford on My Salary?", date: "May 2025", readTime: "6 min read", excerpt: "The 28% rule, DTI limits, and a realistic look at what lenders will approve — vs what you can actually live with." },
-  { slug: "how-much-emergency-fund-do-i-need", title: "How Much Should You Have in an Emergency Fund?", date: "May 2025", readTime: "5 min read", excerpt: "Three months or six? The answer depends on your job stability, household structure, and risk tolerance." },
-  { slug: "snowball-vs-avalanche-debt", title: "Debt Snowball vs Avalanche: Which Method Wins?", date: "May 2025", readTime: "7 min read", excerpt: "The math says avalanche. The psychology says snowball. Here's how to decide which one is right for you." },
-  { slug: "how-much-save-for-retirement-by-age", title: "How Much Should You Have Saved for Retirement by Age?", date: "May 2025", readTime: "8 min read", excerpt: "Benchmarks for every decade — and what to do if you're behind the curve." },
-  { slug: "subscription-creep-costing-you", title: "Subscription Creep: How Small Monthly Charges Add Up to Thousands", date: "May 2025", readTime: "5 min read", excerpt: "The average household vastly underestimates their subscription spending. Here's how to find every charge and decide what stays." },
-]
 
 export default function HomePage() {
   return (
@@ -222,7 +216,7 @@ export default function HomePage() {
           <Link href="/articles" className="mw-section-link">All articles →</Link>
         </div>
         <div className="mw-articles-list">
-          {ARTICLES.map((a) => (
+          {getArticles().slice(0, 5).map((a) => (
             <Link href={`/articles/${a.slug}`} className="mw-article-row" key={a.slug}>
               <div className="mw-article-meta">{a.readTime}</div>
               <div className="mw-article-content">
