@@ -147,6 +147,62 @@ export default function Page() {
 
         <MortgageCalculator />
 
+        {/* NEED VS QUALIFY */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">Buy the house you need, not the biggest one you can get</p>
+          <div className="mtg-prose">
+            <p>The whole industry is set up to put you in the most expensive house you can qualify for. Nobody along the way is paid to ask how much house you actually need. That is your job.</p>
+            <p>Take an $80,000 salary, about $5,000 a month take-home, with no other debts, 20% down, a 7% rate, $300 a month in property tax and $100 in insurance:</p>
+          </div>
+          <div className="mtg-result-grid" style={{ marginTop: "1rem", marginBottom: 0 }}>
+            <div className="mtg-result-cell">
+              <p className="mtg-result-cell-label">28% of gross pay (this calculator&apos;s limit)</p>
+              <p className="mtg-result-cell-val red">$276,000</p>
+              <p className="mtg-field-hint">$1,867 a month. A lender may approve even more.</p>
+            </div>
+            <div className="mtg-result-cell">
+              <p className="mtg-result-cell-label">25% of take-home pay (my rule)</p>
+              <p className="mtg-result-cell-val green">$160,000</p>
+              <p className="mtg-field-hint">$1,250 a month, all housing costs included.</p>
+            </div>
+            <div className="mtg-result-cell">
+              <p className="mtg-result-cell-label">What you need</p>
+              <p className="mtg-result-cell-val amber">Your call</p>
+              <p className="mtg-field-hint">No lender will figure this one for you.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* SPACE */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">You pay for a house by the square foot</p>
+          <div className="mtg-prose">
+            <p>Yes, it&apos;s nice to have a piano room. Do you need it? Do you really need five bedrooms? That extra den?</p>
+            <p>Decide how much space you need first. Then, among houses that size, get the lowest price per square foot you can in a place you&apos;re willing to live. Don&apos;t compare a small house with a big one on price per foot alone, because the big one often looks cheaper that way while costing you far more.</p>
+          </div>
+        </div>
+
+        {/* LOCATION */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">Location: do the math</p>
+          <div className="mtg-prose">
+            <p>Location matters more if you have children or you&apos;re elderly. You want good schools if you can get them, and nobody wants to feel unsafe. But do the math before you pay extra to be close to things.</p>
+            <p>Say you can save $60,000 by living farther out. At 7% with 20% down, that is $12,000 less down and about $319 a month less on the loan: roughly $127,000 over 30 years, before you count the lower taxes and insurance.</p>
+            <p>Now say it means 40 extra miles a day driving the kids to school, 180 days a year. Counting about 25 cents a mile for gas and wear, that is $1,800 a year. Counting the full cost of a car, using the IRS business rate of 76 cents a mile (July 2026), it is about $5,500 a year. Even at the full rate, 12 years of school runs comes to about $66,000. And the kids won&apos;t be going to that school for the life of the house.</p>
+            <p>Do the same math for your job. Cars are cheaper than houses. If you wear out a car sooner because you live farther from things, it still might be the better deal. How much is your time worth to you? Count that too.</p>
+          </div>
+        </div>
+
+        {/* PAY IT OFF */}
+        <div className="mtg-card">
+          <p className="mtg-section-title">Don&apos;t let it run 30 years</p>
+          <div className="mtg-prose">
+            <p>On a $276,000 house with 20% down at 7%, principal and interest run about $1,469 a month. Put about $243 extra toward principal every month and you are done in 20 years instead of 30, and you save about $118,000 in interest. Pay off high-interest debt first.</p>
+            <p>You might get a tax break for mortgage interest, but think about it. First-year interest on that loan is about $15,000, and the 2026 standard deduction is $32,200 for a married couple filing jointly ($16,100 single). Many buyers get little or nothing extra from it.</p>
+            <p>How is saving six figures not a better deal than having to buy one more car, one you probably would have bought anyway? And being debt-free in 20 years instead of 30: think what you could do for those last ten years with a $1,712 house payment freed up. That is more than $200,000.</p>
+          </div>
+        </div>
+
         {/* HOW IT WORKS */}
         <div className="mtg-card">
           <p className="mtg-section-title">How this calculator works</p>
