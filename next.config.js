@@ -2,6 +2,10 @@
 const nextConfig = {
   trailingSlash: false,
   
+  async rewrites() {
+    return [{ source: '/course', destination: '/course/index.html' }]
+  },
+
   async redirects() {
     return [
       {

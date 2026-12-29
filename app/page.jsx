@@ -135,6 +135,7 @@ export default function HomePage() {
           <Link href="/" className="mw-nav-logo">MoneyWise<em>Calculator</em></Link>
           <div className="mw-nav-links">
             <Link href="/#tools">Tools</Link>
+            <a href="/course">Free Course</a>
             <Link href="/articles">Articles</Link>
           </div>
         </div>
@@ -158,6 +159,16 @@ export default function HomePage() {
             📖 <strong>From bankruptcy in 2004 to a $400,000 net worth by 2026.</strong> Here's how I recovered.
           </div>
           <Link href="/my-debt-story" className="mw-story-link">Read my story →</Link>
+        </div>
+      </div>
+
+      {/* FREE COURSE */}
+      <div className="mw-story-banner">
+        <div className="mw-story-card">
+          <div className="mw-story-text">
+            🎓 <strong>Free course: The 10-Step MoneyWise Blueprint.</strong> Ten short narrated lessons with a fill-in workbook. No signup.
+          </div>
+          <a href="/course" className="mw-story-link">Start the course →</a>
         </div>
       </div>
 
