@@ -5,16 +5,10 @@ export const metadata = {
 
 import Link from "next/link"
 import { Shell } from "../lib/shell"
-
-const ARTICLES = [
-  { slug: "how-much-house-can-i-afford", title: "How Much House Can I Afford on My Salary?", date: "May 2025", readTime: "6 min read", category: "Home Buying", excerpt: "The 28% rule, DTI limits, and a realistic look at what lenders will approve — vs what you can actually live with." },
-  { slug: "how-much-emergency-fund-do-i-need", title: "How Much Should You Have in an Emergency Fund?", date: "May 2025", readTime: "5 min read", category: "Saving", excerpt: "Three months or six? The answer depends on your job stability, household structure, and risk tolerance." },
-  { slug: "snowball-vs-avalanche-debt", title: "Debt Snowball vs Avalanche: Which Method Wins?", date: "May 2025", readTime: "7 min read", category: "Debt", excerpt: "The math says avalanche. The psychology says snowball. Here's how to decide which one is right for you." },
-  { slug: "how-much-save-for-retirement-by-age", title: "How Much Should You Have Saved for Retirement by Age?", date: "May 2025", readTime: "8 min read", category: "Retirement", excerpt: "Benchmarks for every decade — and what to do if you're behind the curve." },
-  { slug: "subscription-creep-costing-you", title: "Subscription Creep: How Small Monthly Charges Add Up to Thousands", date: "May 2025", readTime: "5 min read", category: "Budgeting", excerpt: "The average household vastly underestimates their subscription spending. Here's how to find every charge and decide what stays." },
-]
+import { getArticles } from "../lib/articles"
 
 export default function ArticlesPage() {
+  const articles = getArticles()
   return (
     <Shell>
       <style>{`
@@ -37,7 +31,7 @@ export default function ArticlesPage() {
         <h1 className="art-title">Guides &amp;<br /><em>Articles</em></h1>
       </div>
       <div className="art-list">
-        {ARTICLES.map(a => (
+        {articles.map(a => (
           <Link href={`/articles/${a.slug}`} className="art-row" key={a.slug}>
             <div className="art-left">
               <p className="art-cat">{a.category}</p>
