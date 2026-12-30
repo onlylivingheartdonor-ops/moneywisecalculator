@@ -1,5 +1,48 @@
 [
   {
+    "slug": "your-first-budget-a-simple-guide-to-financial-control",
+    "published": "2026-12-30",
+    "title": "Your First Budget: A Simple Guide to Financial Control",
+    "date": "December 30, 2026",
+    "readTime": "5 min read",
+    "category": "Budgeting",
+    "relatedTool": "subscriptions",
+    "excerpt": "Creating a budget doesn't have to be overwhelming; it's about understanding where your money goes and making conscious choices to align your spending with your goals.",
+    "intro": "Many people find the idea of budgeting intimidating, but it’s a crucial first step towards financial stability. A budget isn't about restriction; it's about gaining control over your money and directing it towards what truly matters to you. This guide will walk you through creating a simple, actionable budget you can actually stick to.",
+    "sections": [
+      {
+        "heading": "1. Calculate Your Income",
+        "body": "Understanding where your money comes from is the essential first step in gaining control of your finances. This involves more than just looking at your paycheck; it’s about creating a complete picture of all income sources.\n\nBegin by listing all sources of money you receive regularly. This includes wages, salaries, any side hustle income, investment earnings, or government benefits. For those with variable income, like freelancers or those with commission-based jobs, calculate an average monthly income based on the past few months or a year. Be realistic – it’s better to underestimate than overestimate.\n\nNext, consider any less frequent income, such as tax refunds or bonuses. While these aren't part of your regular monthly flow, factoring them into your overall financial picture can help with longer-term goals. A good rule of thumb is to estimate these less frequent sources conservatively.\n\nFinally, add up all income sources to determine your total monthly income. This figure will serve as the foundation for building your budget and understanding your financial landscape. It’s the starting point for making informed decisions about how to allocate your resources and work towards your financial goals."
+      },
+      {
+        "heading": "2. Track Your Spending",
+        "body": "Knowing where your money goes is just as important as knowing where it comes from. To begin, gather records of all your spending for a month. This includes bank statements, credit card bills, and receipts. Don’t forget cash transactions – those can easily slip through the cracks.  There are also apps and spreadsheets available to help you track expenses.  Categorize each expense, such as housing, transportation, food, entertainment, and debt payments.  This categorization will reveal patterns in your spending habits.  Be thorough and honest with yourself.  Even small, seemingly insignificant purchases add up over time.  For example, a daily $5 coffee can easily cost $150 a month.  Once you’ve compiled a detailed list, analyze your spending. Identify areas where you might be overspending or where cuts could be made. This isn’t about deprivation; it’s about making conscious choices about how your money is used. Understanding your spending habits is a crucial step toward achieving financial control and working towards your financial goals."
+      },
+      {
+        "heading": "3. Identify Areas to Adjust",
+        "body": "After tracking your spending, it's time to pinpoint areas where adjustments can be made. Examine each spending category and honestly assess whether the amount spent aligns with your financial goals and priorities. Are there subscriptions you rarely use? Can you reduce dining out or entertainment expenses? Even small reductions in multiple categories can create significant savings over time.  Consider alternatives to expensive habits; for example, cooking at home instead of ordering takeout, or finding free activities instead of paid entertainment.  Be realistic about what you can change. Drastic cuts are often unsustainable and can lead to frustration.  Instead, focus on making gradual, manageable changes that you can stick with long-term.  Prioritize areas where cuts will have the biggest impact on your overall financial health.  For example, reducing high-interest debt payments will free up more money and save you money in the long run.  Remember, the goal is not to eliminate enjoyment from your life, but to ensure that your spending aligns with your values and supports your financial well-being."
+      },
+      {
+        "heading": "4. Set Realistic Goals",
+        "body": "Once you’ve analyzed your income and expenses, it's time to define what you want to achieve financially. Setting clear, realistic goals provides direction and motivation for your budgeting efforts. These goals should be specific, measurable, achievable, relevant, and time-bound—often referred to as SMART goals.  For example, instead of saying “I want to save more,” a SMART goal would be “I want to save $500 per month for a down payment on a house within two years.”  Start with smaller, short-term goals, like building a $1,000 emergency fund, to build momentum and confidence.  Longer-term goals might include paying off debt, saving for retirement, or purchasing a home.  Consider the timelines for each goal and the amount of money needed to achieve them.  Break down larger goals into smaller, manageable steps.  For example, if your goal is to save $24,500 for retirement by 2026, calculate how much you need to save each month to reach that target.  Remember to prioritize your goals based on importance and urgency.  Regularly review your progress toward your goals and adjust your budget as needed. Celebrate milestones along the way to stay motivated and on track."
+      },
+      {
+        "heading": "5. Review and Adapt",
+        "body": "Budgeting isn't a one-time event; it's an ongoing process that requires regular review and adaptation. Life circumstances change, income fluctuates, and financial goals evolve, so your budget needs to be flexible enough to accommodate these shifts. Schedule regular check-ins, perhaps monthly or quarterly, to assess how your budget is performing. Compare your actual spending to your planned budget and identify any significant variances.  Are you consistently overspending in certain categories? Are there areas where you’re underspending and could potentially reallocate those funds?  Don’t be discouraged by occasional setbacks; everyone overspends sometimes. The key is to identify the cause and adjust accordingly.  If your income increases, consider allocating a portion of the extra funds toward debt repayment or savings goals. Conversely, if your income decreases, you may need to make cuts in your spending.  Periodically re-evaluate your financial goals to ensure they still align with your priorities. As you progress toward your goals, you may need to adjust your savings rate or investment strategy. Remember, a budget is a tool to help you achieve financial well-being, so make sure it remains relevant and effective over time."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Build Wealth Over Time Through Saving and Investing | Investor.gov",
+        "url": "https://www.investor.gov/build-wealth-over-time-through-saving-and-investing"
+      },
+      {
+        "title": "Saving and Investing - A Roadmap To Your Financial Security Through Saving and Investing | Investor.gov",
+        "url": "https://www.investor.gov/additional-resources/general-resources/publications-research/publications/saving-investing-roadmap"
+      }
+    ]
+  },
+  {
     "slug": "how-much-house-can-i-afford",
     "order": 5,
     "published": "",
@@ -165,42 +208,42 @@
       }
     ]
   },
- {
-  "slug": "do-the-math-before-you-sign-student-loans",
-  "order": 6,
-  "published": "2026-12-29",
-  "title": "Do the Math Before You Sign for a Student Loan",
-  "date": "December 2026",
-  "readTime": "5 min read",
-  "category": "Student Loans",
-  "relatedTool": "",
-  "excerpt": "Know what the degree will pay before you borrow for it, and know that a degree isn't the only way to make a good living.",
-  "intro": "This is mostly for people who don't have student loans yet. Once you owe more than you can afford, there often isn't an easy way out. Before you sign, you have choices.",
-  "sections": [
-   {
-    "heading": "Do the math",
-    "body": "If your degree is going to cost a quarter of a million dollars, you should have a pretty good idea that the job it gets you will pay a million dollars in the time it takes to pay off the loan. On a 10-year loan, that averages $100,000 a year.\n\nHere is what borrowing $250,000 looks like at 7% over 10 years: about $2,900 a month, and about $348,000 by the time you're done. That is nearly $35,000 a year, out of money you've already paid taxes on.\n\nDo your research. Law, medicine, banking or finance might carry a debt that size, but only if you land one of the well-paid jobs, and not everyone does. If you're majoring in World Literature, find out what jobs that leads to and what they pay before you even think about signing."
-   },
-   {
-    "heading": "Don't sign up for more than you can afford",
-    "body": "I majored in English myself. The difference? My undergraduate degree cost about $17,000, and I paid that loan off early.\n\nSo be realistic. Maybe that means you don't go to your first-choice school, or even your second. It's just like buying a house.\n\nAnd if you're going to carry a big debt either way, for some folks a house makes more sense than a degree. You can usually sell a house. You can't sell back a degree, and student loans are very hard to get rid of, even in bankruptcy.\n\nSome people have the $250,000, or Mommy and Daddy do. It's still a lot of money. Run the same math."
-   },
-   {
-    "heading": "A degree isn't the only way",
-    "body": "Don't let the system brainwash you into thinking a degree is the only way to make a good living. It's not true. Plenty of good jobs need an apprenticeship, a certificate or specialized training instead.\n\nFederal figures from May 2025 put the median pay for all jobs at $50,980. Compare:\n\nElevator and escalator mechanics: $109,910\nElectrical power-line installers: $95,320\nAircraft mechanics: $79,870\nElectricians: $63,190\n\nMedian means half earn more and half earn less, and starting pay is lower. These jobs take real training and some are hard on the body. Check them out first, especially if the field interests you.\n\nMoney you don't borrow is a payment you never make. $2,900 a month that stays in your pocket can buy a house, be invested or be saved."
-   },
-   {
-    "heading": "Take a gap year",
-    "body": "It's against conventional wisdom, but have some discipline and take a year off after high school. Not to have fun and see the world. Use it to find out what you're getting into.\n\nAsk a doctor, lawyer, nurse or accountant to let you watch what they do. Some can't, because of privacy rules, so ask more than one. Get a job. Find out what the real world is like. Shadow some folks who didn't get degrees but are doing well.\n\nIf you then go to college and finish at 23 instead of 22, big deal. You'll thank yourself later. If you've already been admitted somewhere, ask whether they'll hold your place and your scholarships.\n\nWe shouldn't be asking 17 and 18 year olds what they want to do when they're 30 anyway. Find out you don't like a job before you spend the money. Afterwards is way too late."
-   },
-   {
-    "heading": "Don't count on a magic exit",
-    "body": "I'm dead set against hoping your loan will be forgiven. That money comes out of the taxpayer's pocket, which includes mine. The system is screwed up, no doubt, but you should know that going in.\n\nThere are forgiveness programs, with strings. Public Service Loan Forgiveness takes 10 years of qualifying payments while working for a qualifying employer. Under the income-based plans it takes decades, and since 2026 the forgiven amount is generally taxed as income."
-   },
-   {
-    "heading": "If you're already stuck",
-    "body": "If it's more than you can afford, I'm afraid there isn't much I can tell you that's easy. Cut your other expenses. Get a second job. Make more money.\n\nDo check one thing. For federal Direct loans, the Repayment Assistance Plan sets your payment by your income. It can take 30 years, so it is relief, not a bargain. It doesn't cover private loans, or Parent PLUS loans. Start at StudentAid.gov."
-   }
-  ]
- }
+  {
+    "slug": "do-the-math-before-you-sign-student-loans",
+    "order": 6,
+    "published": "2026-12-29",
+    "title": "Do the Math Before You Sign for a Student Loan",
+    "date": "December 2026",
+    "readTime": "5 min read",
+    "category": "Student Loans",
+    "relatedTool": "",
+    "excerpt": "Know what the degree will pay before you borrow for it, and know that a degree isn't the only way to make a good living.",
+    "intro": "This is mostly for people who don't have student loans yet. Once you owe more than you can afford, there often isn't an easy way out. Before you sign, you have choices.",
+    "sections": [
+      {
+        "heading": "Do the math",
+        "body": "If your degree is going to cost a quarter of a million dollars, you should have a pretty good idea that the job it gets you will pay a million dollars in the time it takes to pay off the loan. On a 10-year loan, that averages $100,000 a year.\n\nHere is what borrowing $250,000 looks like at 7% over 10 years: about $2,900 a month, and about $348,000 by the time you're done. That is nearly $35,000 a year, out of money you've already paid taxes on.\n\nDo your research. Law, medicine, banking or finance might carry a debt that size, but only if you land one of the well-paid jobs, and not everyone does. If you're majoring in World Literature, find out what jobs that leads to and what they pay before you even think about signing."
+      },
+      {
+        "heading": "Don't sign up for more than you can afford",
+        "body": "I majored in English myself. The difference? My undergraduate degree cost about $17,000, and I paid that loan off early.\n\nSo be realistic. Maybe that means you don't go to your first-choice school, or even your second. It's just like buying a house.\n\nAnd if you're going to carry a big debt either way, for some folks a house makes more sense than a degree. You can usually sell a house. You can't sell back a degree, and student loans are very hard to get rid of, even in bankruptcy.\n\nSome people have the $250,000, or Mommy and Daddy do. It's still a lot of money. Run the same math."
+      },
+      {
+        "heading": "A degree isn't the only way",
+        "body": "Don't let the system brainwash you into thinking a degree is the only way to make a good living. It's not true. Plenty of good jobs need an apprenticeship, a certificate or specialized training instead.\n\nFederal figures from May 2025 put the median pay for all jobs at $50,980. Compare:\n\nElevator and escalator mechanics: $109,910\nElectrical power-line installers: $95,320\nAircraft mechanics: $79,870\nElectricians: $63,190\n\nMedian means half earn more and half earn less, and starting pay is lower. These jobs take real training and some are hard on the body. Check them out first, especially if the field interests you.\n\nMoney you don't borrow is a payment you never make. $2,900 a month that stays in your pocket can buy a house, be invested or be saved."
+      },
+      {
+        "heading": "Take a gap year",
+        "body": "It's against conventional wisdom, but have some discipline and take a year off after high school. Not to have fun and see the world. Use it to find out what you're getting into.\n\nAsk a doctor, lawyer, nurse or accountant to let you watch what they do. Some can't, because of privacy rules, so ask more than one. Get a job. Find out what the real world is like. Shadow some folks who didn't get degrees but are doing well.\n\nIf you then go to college and finish at 23 instead of 22, big deal. You'll thank yourself later. If you've already been admitted somewhere, ask whether they'll hold your place and your scholarships.\n\nWe shouldn't be asking 17 and 18 year olds what they want to do when they're 30 anyway. Find out you don't like a job before you spend the money. Afterwards is way too late."
+      },
+      {
+        "heading": "Don't count on a magic exit",
+        "body": "I'm dead set against hoping your loan will be forgiven. That money comes out of the taxpayer's pocket, which includes mine. The system is screwed up, no doubt, but you should know that going in.\n\nThere are forgiveness programs, with strings. Public Service Loan Forgiveness takes 10 years of qualifying payments while working for a qualifying employer. Under the income-based plans it takes decades, and since 2026 the forgiven amount is generally taxed as income."
+      },
+      {
+        "heading": "If you're already stuck",
+        "body": "If it's more than you can afford, I'm afraid there isn't much I can tell you that's easy. Cut your other expenses. Get a second job. Make more money.\n\nDo check one thing. For federal Direct loans, the Repayment Assistance Plan sets your payment by your income. It can take 30 years, so it is relief, not a bargain. It doesn't cover private loans, or Parent PLUS loans. Start at StudentAid.gov."
+      }
+    ]
+  }
 ]
